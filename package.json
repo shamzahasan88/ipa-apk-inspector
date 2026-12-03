@@ -21,7 +21,7 @@
   },
   "scripts": {
     "fixtures": "node scripts/make-fixtures.mjs",
-    "test": "node scripts/make-fixtures.mjs && node --test test/",
+    "test": "node scripts/make-fixtures.mjs && node --test \"test/*.test.js\"",
     "serve": "node scripts/serve.mjs"
   },
   "keywords": [

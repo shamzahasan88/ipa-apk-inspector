@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'none' means this page cannot send anything anywhere, so the file cannot be uploaded. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>app-inspector: inspect an .ipa, .apk or .aab in your browser</title>
+  <meta name="description" content="Drop an .ipa, .apk or .aab and see its identity, icon, permissions, signing, provisioning profile, entitlements, size and warnings. The file is read locally and never uploaded.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>app-inspector</h1>
+    <p class="lead">Inspect an iOS or Android build: identity, icon, permissions, signing, provisioning profile, entitlements, size and warnings.</p>
+    <p class="privacy"><strong>Your file never leaves your browser.</strong> It is read on this device with JavaScript. Nothing is uploaded, and this page is not allowed to make network requests.</p>
+  </header>
+
+  <main>
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept=".ipa,.apk,.aab,application/octet-stream,application/vnd.android.package-archive">
+      <span class="drop-title">Drop an .ipa, .apk or .aab here</span>
+      <span class="drop-sub">or click to choose a file</span>
+    </label>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" hidden>
+      <div class="summary">
+        <img id="icon" alt="App icon" hidden>
+        <div>
+          <h2 id="app-name"></h2>
+          <p id="app-kind" class="muted"></p>
+        </div>
+        <div class="actions">
+          <button type="button" id="dl-json">Download JSON</button>
+          <button type="button" id="dl-md">Download Markdown</button>
+          <button type="button" id="dl-icon" hidden>Download icon</button>
+        </div>
+      </div>
+      <div id="sections"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Open source under the MIT License. Also available as a command line tool: <code>npx github:shamzahasan88/app-inspector app.apk</code>.
+      <a href="https://github.com/shamzahasan88/app-inspector">Source on GitHub</a>.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

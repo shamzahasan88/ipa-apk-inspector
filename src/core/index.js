@@ -10,7 +10,7 @@ import { inspectIpa } from './ios.js';
 import { InspectError, bytesSource, openZip } from './zip.js';
 
 export { InspectError, bytesSource };
-export { renderText, renderMarkdown, toJson } from './format.js';
+export { humanSize, renderMarkdown, renderText, sections, toJson } from './format.js';
 
 export const VERSION = '0.1.0';
 
