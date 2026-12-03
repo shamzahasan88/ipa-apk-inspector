@@ -26,6 +26,14 @@ function bgModes(info) {
   return Array.isArray(info.UIBackgroundModes) ? info.UIBackgroundModes.filter((m) => typeof m === 'string') : [];
 }
 
+/** DTXcode is a packed number: "1640" is Xcode 16.4, "0941" is 9.4.1. Unknown shapes pass through. */
+export function xcodeVersion(raw) {
+  if (!raw || !/^\d{4}$/.test(raw)) return raw;
+  const major = Number(raw.slice(0, 2));
+  const patch = Number(raw[3]);
+  return `${major}.${raw[2]}${patch ? `.${patch}` : ''}`;
+}
+
 const FAMILY = { 1: 'iPhone', 2: 'iPad', 3: 'Apple TV', 4: 'Apple Watch', 6: 'Mac', 7: 'Apple Vision' };
 
 export async function inspectIpa(zip, { fileSize, now = new Date(), wantIcon = true } = {}) {
@@ -138,7 +146,7 @@ export async function inspectIpa(zip, { fileSize, now = new Date(), wantIcon = t
       minimumOsVersion: str(info.MinimumOSVersion) ?? str(info.LSMinimumSystemVersion),
       deviceFamily: Array.isArray(info.UIDeviceFamily) ? info.UIDeviceFamily.map((n) => FAMILY[Number(n)] ?? String(n)) : [],
       sdk: str(info.DTSDKName),
-      xcode: str(info.DTXcode),
+      xcode: xcodeVersion(str(info.DTXcode)),
       executable: exeName,
       architectures: archs,
     },

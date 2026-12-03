@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseArsc, parseAxml } from '../src/core/axml.js';
 import { parseCertificate, parseSignedData } from '../src/core/der.js';
+import { xcodeVersion } from '../src/core/ios.js';
 import { machoEntitlements, machoSlices } from '../src/core/macho.js';
 import { parseBinaryPlist, parsePlist, parseXmlPlist } from '../src/core/plist.js';
 import { decodePng, pngInfo, uncrushPng } from '../src/core/png.js';
@@ -163,4 +164,12 @@ test('ZIP reader: stored and deflated entries, size limit', async () => {
   await assert.rejects(readEntry(z, 'dir/b.txt', 100), /read limit/);
   assert.equal(await readEntry(z, 'missing'), null);
   await assert.rejects(openZip(bytesSource(new TextEncoder().encode('not a zip'))), /not a ZIP/);
+});
+
+test('DTXcode packed number reads as a version', () => {
+  assert.equal(xcodeVersion('1640'), '16.4');
+  assert.equal(xcodeVersion('1600'), '16.0');
+  assert.equal(xcodeVersion('0941'), '9.4.1');
+  assert.equal(xcodeVersion('16.4'), '16.4');
+  assert.equal(xcodeVersion(null), null);
 });
