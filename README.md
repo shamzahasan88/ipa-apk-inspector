@@ -1,4 +1,4 @@
-# app-inspector
+# ipa-apk-inspector
 
 Inspect a mobile build file (`.ipa`, `.apk` or `.aab`) fully offline and get a clear report: identity, icon,
 permissions, signing, provisioning profile, entitlements, size breakdown and warnings.
@@ -16,25 +16,25 @@ Requires Node.js 22 or newer.
 
 ```sh
 # Run once, straight from GitHub
-npx github:shamzahasan88/app-inspector app-release.apk
+npx github:shamzahasan88/ipa-apk-inspector app-release.apk
 
 # Or install the command globally
-npm install -g github:shamzahasan88/app-inspector
-app-inspector MyApp.ipa
+npm install -g github:shamzahasan88/ipa-apk-inspector
+ipa-apk-inspector MyApp.ipa
 ```
 
 From a clone:
 
 ```sh
-git clone https://github.com/shamzahasan88/app-inspector.git
-cd app-inspector
-node bin/app-inspector.js path/to/app.aab
+git clone https://github.com/shamzahasan88/ipa-apk-inspector.git
+cd ipa-apk-inspector
+node bin/ipa-apk-inspector.js path/to/app.aab
 ```
 
 ## Usage
 
 ```
-app-inspector <file> [options]
+ipa-apk-inspector <file> [options]
 
   --json               Print the report as JSON
   --md                 Print the report as Markdown
@@ -48,11 +48,11 @@ app-inspector <file> [options]
 Examples:
 
 ```sh
-app-inspector app-release.apk                       # text report
-app-inspector MyApp.ipa --md --out report.md        # Markdown, for a pull request or a ticket
-app-inspector app.aab --json | jq .identity          # JSON, for scripts
-app-inspector MyApp.ipa --icon icon.png             # extract the icon
-app-inspector app-release.apk --fail-on high        # fail a CI step on serious problems
+ipa-apk-inspector app-release.apk                       # text report
+ipa-apk-inspector MyApp.ipa --md --out report.md        # Markdown, for a pull request or a ticket
+ipa-apk-inspector app.aab --json | jq .identity          # JSON, for scripts
+ipa-apk-inspector MyApp.ipa --icon icon.png             # extract the icon
+ipa-apk-inspector app-release.apk --fail-on high        # fail a CI step on serious problems
 ```
 
 Exit codes: `0` success, `2` warnings at or above `--fail-on`, `64` bad arguments, `65` the file is not a
@@ -68,7 +68,7 @@ Your file never leaves your browser. It is read in place with `Blob.slice`, and 
 Security Policy with `connect-src 'none'`, so the browser itself blocks any attempt to send data anywhere.
 
 To publish it on GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`.
-The page is then served at `https://<user>.github.io/app-inspector/web/`. The page imports `../src/core/`,
+The page is then served at `https://<user>.github.io/ipa-apk-inspector/web/`. The page imports `../src/core/`,
 which is why the whole repository root is published rather than only `web/`. A `.nojekyll` file is
 included so the files are served as they are.
 

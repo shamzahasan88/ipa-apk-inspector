@@ -1,10 +1,10 @@
 {
-  "name": "app-inspector",
+  "name": "ipa-apk-inspector",
   "version": "0.1.0",
   "description": "Inspect .ipa, .apk and .aab files offline: identity, icon, permissions, signing, provisioning, entitlements, size and warnings.",
   "type": "module",
   "bin": {
-    "app-inspector": "bin/app-inspector.js"
+    "ipa-apk-inspector": "bin/ipa-apk-inspector.js"
   },
   "exports": {
     ".": "./src/core/index.js",
@@ -40,10 +40,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shamzahasan88/app-inspector.git"
+    "url": "git+https://github.com/shamzahasan88/ipa-apk-inspector.git"
   },
-  "homepage": "https://github.com/shamzahasan88/app-inspector",
+  "homepage": "https://github.com/shamzahasan88/ipa-apk-inspector",
   "bugs": {
-    "url": "https://github.com/shamzahasan88/app-inspector/issues"
+    "url": "https://github.com/shamzahasan88/ipa-apk-inspector/issues"
   }
 }

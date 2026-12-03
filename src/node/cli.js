@@ -5,11 +5,11 @@ import { basename, extname } from 'node:path';
 import { InspectError, VERSION, inspect, renderMarkdown, renderText, toJson } from '../core/index.js';
 import { fileSource } from './file-source.js';
 
-const HELP = `app-inspector ${VERSION}
+const HELP = `ipa-apk-inspector ${VERSION}
 Inspect an .ipa, .apk or .aab offline and print a report.
 
 Usage:
-  app-inspector <file> [options]
+  ipa-apk-inspector <file> [options]
 
 Options:
   --json               Print the report as JSON
@@ -41,7 +41,7 @@ export function parseArgs(argv) {
       if (!(opts.failOn in LEVELS)) throw new InspectError('--fail-on takes high, medium or low.');
     } else if (a === '-h' || a === '--help') opts.help = true;
     else if (a === '-v' || a === '--version') opts.version = true;
-    else if (a.startsWith('-') && a !== '-') throw new InspectError(`Unknown option ${a}. Run app-inspector --help.`);
+    else if (a.startsWith('-') && a !== '-') throw new InspectError(`Unknown option ${a}. Run ipa-apk-inspector --help.`);
     else if (!opts.file) opts.file = a;
     else throw new InspectError('Give one file at a time.');
   }

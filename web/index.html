@@ -6,13 +6,13 @@
   <!-- connect-src 'none' means this page cannot send anything anywhere, so the file cannot be uploaded. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>app-inspector: inspect an .ipa, .apk or .aab in your browser</title>
+  <title>ipa-apk-inspector: inspect an .ipa, .apk or .aab in your browser</title>
   <meta name="description" content="Drop an .ipa, .apk or .aab and see its identity, icon, permissions, signing, provisioning profile, entitlements, size and warnings. The file is read locally and never uploaded.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>app-inspector</h1>
+    <h1>ipa-apk-inspector</h1>
     <p class="lead">Inspect an iOS or Android build: identity, icon, permissions, signing, provisioning profile, entitlements, size and warnings.</p>
     <p class="privacy"><strong>Your file never leaves your browser.</strong> It is read on this device with JavaScript. Nothing is uploaded, and this page is not allowed to make network requests.</p>
   </header>
@@ -44,8 +44,8 @@
   </main>
 
   <footer>
-    <p>Open source under the MIT License. Also available as a command line tool: <code>npx github:shamzahasan88/app-inspector app.apk</code>.
-      <a href="https://github.com/shamzahasan88/app-inspector">Source on GitHub</a>.</p>
+    <p>Open source under the MIT License. Also available as a command line tool: <code>npx github:shamzahasan88/ipa-apk-inspector app.apk</code>.
+      <a href="https://github.com/shamzahasan88/ipa-apk-inspector">Source on GitHub</a>.</p>
   </footer>
   <script type="module" src="app.js"></script>
 </body>

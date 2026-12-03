@@ -37,5 +37,5 @@ export async function inspect(source, { fileName = '', now = new Date(), icon = 
   const report = format === 'ipa' ? await inspectIpa(zip, opts) : await inspectAndroid(zip, opts);
   const order = { high: 0, medium: 1, low: 2 };
   report.warnings.sort((a, b) => order[a.level] - order[b.level]);
-  return { tool: { name: 'app-inspector', version: VERSION }, file: { name: fileName || null, size: source.size, format }, inspectedAt: now.toISOString(), ...report };
+  return { tool: { name: 'ipa-apk-inspector', version: VERSION }, file: { name: fileName || null, size: source.size, format }, inspectedAt: now.toISOString(), ...report };
 }
