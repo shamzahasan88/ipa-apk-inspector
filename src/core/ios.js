@@ -65,6 +65,7 @@ export async function inspectIpa(zip, { fileSize, now = new Date(), wantIcon = t
       notes.push(`The executable could not be read: ${e.message}`);
     }
   } else if (exeEntry) notes.push('The executable is larger than the read limit; architectures and signed entitlements were skipped.');
+  else notes.push(exeName ? `The executable ${exeName} named in Info.plist is missing from the bundle.` : 'Info.plist names no executable (CFBundleExecutable).');
 
   const entitlements = signedEntitlements ?? profile?.entitlements ?? {};
   const entitlementsSource = signedEntitlements ? 'code signature' : profile ? 'provisioning profile' : null;

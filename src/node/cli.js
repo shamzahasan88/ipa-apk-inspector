@@ -69,7 +69,7 @@ export async function main(argv, io = { stdout: process.stdout, stderr: process.
   }
   let report;
   try {
-    report = await inspect(source, { fileName: basename(opts.file), icon: !!opts.icon });
+    report = await inspect(source, { fileName: basename(opts.file) });
   } catch (e) {
     io.stderr.write(e instanceof InspectError ? `${e.message}\n` : `Unexpected error: ${e.stack ?? e}\n`);
     return e instanceof InspectError ? 65 : 70;

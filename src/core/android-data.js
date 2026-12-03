@@ -10,6 +10,7 @@ export const ANDROID_ATTR_IDS = {
   0x0101000e: 'enabled',
   0x0101000f: 'debuggable',
   0x01010010: 'exported',
+  0x01010199: 'drawable',
   0x0101020c: 'minSdkVersion',
   0x0101021b: 'versionCode',
   0x0101021c: 'versionName',
