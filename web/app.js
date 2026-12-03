@@ -51,7 +51,11 @@ function render(report) {
 
   const root = $('sections');
   root.replaceChildren();
-  for (const s of sections(report)) {
+  // Warnings first after Identity: they are what people look for.
+  const all = sections(report);
+  const w = all.findIndex((s) => s.title === 'Warnings');
+  if (w > 1) all.splice(1, 0, ...all.splice(w, 1));
+  for (const s of all) {
     const box = el('section', undefined, s.title === 'Warnings' ? 'card warnings' : 'card');
     box.append(el('h3', s.title));
     if (s.kv) {
