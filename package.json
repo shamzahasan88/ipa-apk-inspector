@@ -1,0 +1,49 @@
+{
+  "name": "app-inspector",
+  "version": "0.1.0",
+  "description": "Inspect .ipa, .apk and .aab files offline: identity, icon, permissions, signing, provisioning, entitlements, size and warnings.",
+  "type": "module",
+  "bin": {
+    "app-inspector": "bin/app-inspector.js"
+  },
+  "exports": {
+    ".": "./src/core/index.js",
+    "./node": "./src/node/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "test": "node scripts/make-fixtures.mjs && node --test test/",
+    "serve": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "ipa",
+    "apk",
+    "aab",
+    "android",
+    "ios",
+    "mobileprovision",
+    "androidmanifest",
+    "plist",
+    "inspector",
+    "cli"
+  ],
+  "author": "Hamza Hasan (https://github.com/shamzahasan88)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shamzahasan88/app-inspector.git"
+  },
+  "homepage": "https://github.com/shamzahasan88/app-inspector",
+  "bugs": {
+    "url": "https://github.com/shamzahasan88/app-inspector/issues"
+  }
+}
