@@ -161,7 +161,7 @@ test('text, Markdown and JSON renderers', async () => {
     assert.match(md, /## Size/);
     assert.equal(json.iconBytes, undefined);
     assert.equal(json.file.name, name);
-    for (const out of [text, md]) assert.doesNotMatch(out, /[–—]/, 'no en or em dashes in output');
+    for (const out of [text, md]) assert.doesNotMatch(out, /[\u2013\u2014]/, 'no en or em dashes in output');
   }
 });
 
